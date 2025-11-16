@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+    #fireworksCanvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+    .message {
+      text-align: center;
+      max-width: 90%;
+      margin: 20px;
+      z-index: 1;
+      display: none; /* Sembunyikan awalnya */
+    }
+    #typingText {
+      font-size: 18px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+    .music-player {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      display: none; /* Sembunyikan awalnya */
+      flex-direction: column;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 10px;
+      border-radius: 10px;
+      z-index: 2;
+    }
+    .control {
+      display: flex;
+      gap: 10px;
+    }
+    button {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 5px;
+      background: #ff6b6b;
+      color: white;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    button:hover {
+      background: #ff5252;
+    }
+    .start-page {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      z-index: 10;
+    }
+    .start-button {
+      padding: 20px 40px;
+      font-size: 24px;
+      border: none;
+      border-radius: 10px;
+      background: #ff6b6b;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .start-button:hover {
+      background: #ff5252;
+    }
+    @media (max-width: 768px) {
+      #typingText {
+        font-size: 14px;
+      }
+      .music-player {
+        bottom: 10px;
+        left: 10px;
+      }
+      .start-button {
+        padding: 15px 30px;
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="start-page" id="startPage">
+    <button class="start-button" id="startButton">Tekan Disini</button>
+  </div>
+
+  <canvas id="fireworksCanvas"></canvas>
+  
+  <div class="message" id="messageDiv">
+    <h1 id="typingText"></h1>
+  </div>
+
+    <div class="music-player" id="musicPlayer">
+    <audio id="BgMusic" loop controls preload="auto" aria-label="Musik latar" autoplay muted>
+      <source src="Monokrom-Tulus.mp3" type="audio/mpeg">
+      Browser Anda tidak mendukung elemen audio.
+    </audio>
+    <div class="control">
+      <button id="playButton">Play Music</button>
+      <button id="pauseButton">Pause</button>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      let clickCount = 0;
+      const startButton = document.getElementById("startButton");
+      const startPage = document.getElementById("startPage");
+      const buttonTexts = ["Tekan Disini", "hehe", "Wlee Gbs", "Haha", "Nih Klik"];
+
+      // Fungsi untuk memindahkan tombol ke posisi acak
+      function moveButton() {
+        const maxX = window.innerWidth - startButton.offsetWidth;
+        const maxY = window.innerHeight - startButton.offsetHeight;
+        const randomX = Math.random() * maxX;
+        const randomY = Math.random() * maxY;
+        startButton.style.position = 'absolute';
+        startButton.style.left = randomX + 'px';
+        startButton.style.top = randomY + 'px';
+      }
+
+      startButton.addEventListener("click", function() {
+        clickCount++;
+        if (clickCount < 5) {
+          moveButton();
+          startButton.innerText = buttonTexts[clickCount]; // Ubah teks tombol
+        } else {
+          // Setelah 5 klik, sembunyikan halaman awal dan tampilkan halaman utama
+          startPage.style.display = 'none';
+          document.getElementById("messageDiv").style.display = 'block';
+          document.getElementById("musicPlayer").style.display = 'flex';
+          // Jalankan fungsi utama
+          startMainPage();
+        }
+      });
+
+      function startMainPage() {
+        // Set default nama dan umur
+        let name = "Fika Sutia Andini";
+        let age = 17;
+
+        let message = `Selamat Ulang Tahun Yang Ke ${age}, ${name}!\n\n🎉🎂🎉\n\nciee dh tambah tua ajaaa, Semoga Allah memberikanmu kesehatan, kebahagiaan,
+rezeki yang melimpah, dan semoga semua impianmu bisa tercapai. semoga di hari yang akan datang kamu penuh dengan kebahagiaan dan sesuatu yang baguss \nKarena setiap tahun itu kesempatanmu buat tumbuh lebih kuat, lebih pintar, dan lebih dekat dengan versi terbaik dirimu yang terbaik yg bisa kamu capai,\nuntuk itu teruslah melangkah fika, semua usaha gak akan sia-sia kecuali kalo menyerah dulu🌞🌱\n\nDan ingat ya, kamu jangan pernah BERHENTI berpikir untuk mempercayai kalo di balik semua kekurangan, AKAN ada kelebihan yang hanya menunggu waktu buat bersinar terang,\n kamu juga hrs berpikir buat tidak perlu terlalu sempurna dalam kehidupan ini, karna ketidaksempurnaan itulah yang membuat seseorang ingin mengenalmu lebih lama.🌟💡⏳\n\nLast,📖 selalu inget ya ada orang lain yang sedang menunggumu`;
+
+        let index = 0;
+        function typeText() {
+          if (index < message.length) {
+            let currentChar = message.charAt(index);
+            document.getElementById("typingText").textContent += currentChar === "\n" ? "\n" : currentChar;
+            index++;
+            setTimeout(typeText, 95);
+          }
+        }
+        setTimeout(typeText, 2000);
+
+        setTimeout(() => {
+          let musicPlayer = document.querySelector(".music-player");
+          musicPlayer.style.display = "flex";
+        }, 2000);
+
+        window.addEventListener('load', function() {
+          setTimeout(() => {
+            let audio = document.getElementById("BgMusic");
+            // Coba putar musik dengan mute dulu untuk bypass autoplay policy
+            audio.muted = true;
+            audio.play().then(() => {
+              // Setelah berhasil, unmute untuk dengarkan
+              setTimeout(() => {
+                audio.muted = false;
+              }, 500);
+            }).catch(error => {
+              console.log("Autoplay gagal:", error);
+              // Jika gagal, tampilkan tombol play
+              document.getElementById("playButton").style.display = "block";
+            });
+          }, 2000);
+        });
+
+        let audio = document.getElementById("BgMusic");
+        document.getElementById("playButton").addEventListener("click", () => {
+          audio.muted = false; // Unmute saat tombol play diklik
+          audio.play();
+        });
+        document.getElementById("pauseButton").addEventListener("click", () => audio.pause());
+      }
+    });
+  </script>
+
+  <script>
+    // Kode kembang api sederhana
+    const canvas = document.getElementById('fireworksCanvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    class Firework {
+      constructor(x, y, targetX, targetY) {
+        this.x = x;
+        this.y = y;
+        this.targetX = targetX;
+        this.targetY = targetY;
+        this.distanceToTarget = Math.sqrt((targetX - x) ** 2 + (targetY - y) ** 2);
+        this.distanceTraveled = 0;
+        this.coordinates = [];
+        this.coordinateCount = 3;
+        while (this.coordinateCount--) {
+          this.coordinates.push([this.x, this.y]);
+        }
+        this.angle = Math.atan2(targetY - y, targetX - x);
+        this.speed = 2;
+        this.acceleration = 1.05;
+        this.brightness = Math.random() * 50 + 50;
+        this.targetRadius = 1;
+      }
+
+      update(index) {
+        this.coordinates.pop();
+        this.coordinates.unshift([this.x, this.y]);
+        if (this.targetRadius < 8) {
+          this.targetRadius += 0.3;
+        } else {
+          this.targetRadius = 1;
+        }
+        this.speed *= this.acceleration;
+        const vx = Math.cos(this.angle) * this.speed;
+        const vy = Math.sin(this.angle) * this.speed;
+        this.distanceTraveled = Math.sqrt((this.x + vx - this.x) ** 2 + (this.y + vy - this.y) ** 2);
+        if (this.distanceTraveled >= this.distanceToTarget) {
+          createParticles(this.targetX, this.targetY);
+          fireworks.splice(index, 1);
+        } else {
+          this.x += vx;
+          this.y += vy;
+        }
+      }
+
+      draw() {
+        ctx.beginPath();
+        ctx.moveTo(this.coordinates[this.coordinates.length - 1][0], this.coordinates[this.coordinates.length - 1][1]);
+        ctx.lineTo(this.x, this.y);
+        ctx.strokeStyle = 'hsl(' + hue + ', 100%, ' + this.brightness + '%)';
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(this.targetX, this.targetY, this.targetRadius, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    }
+
+    class Particle {
+      constructor(x, y) {
+        this.x = x;
+        this.y = y;
+        this.coordinates = [];
+        this.coordinateCount = 5;
+        while (this.coordinateCount--) {
+          this.coordinates.push([this.x, this.y]);
+        }
+        this.angle = Math.random() * Math.PI * 2;
+        this.speed = Math.random() * 10 + 1;
+        this.friction = 0.95;
+        this.gravity = 1;
+        this.hue = Math.random() * 60 + hue;
+        this.brightness = Math.random() * 80 + 20;
+        this.alpha = 1;
+        this.decay = Math.random() * 0.03 + 0.015;
+      }
+
+      update(index) {
+        this.coordinates.pop();
+        this.coordinates.unshift([this.x, this.y]);
+        this.speed *= this.friction;
+        this.x += Math.cos(this.angle) * this.speed;
+        this.y += Math.sin(this.angle) * this.speed + this.gravity;
+        this.alpha -= this.decay;
+        if (this.alpha <= this.decay) {
+          particles.splice(index, 1);
+        }
+      }
+
+      draw() {
+        ctx.beginPath();
+        ctx.moveTo(this.coordinates[this.coordinates.length - 1][0], this.coordinates[this.coordinates.length - 1][1]);
+        ctx.lineTo(this.x, this.y);
+        ctx.strokeStyle = 'hsla(' + this.hue + ', 100%, ' + this.brightness + '%, ' + this.alpha + ')';
+        ctx.stroke();
+      }
+    }
+
+    let fireworks = [];
+    let particles = [];
+    let hue = 120;
+
+    function createParticles(x, y) {
+      let particleCount = 30;
+      while (particleCount--) {
+        particles.push(new Particle(x, y));
+      }
+    }
+
+    function loop() {
+      requestAnimationFrame(loop);
+      hue += 0.5;
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.5)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.globalCompositeOperation = 'lighter';
+      let i = fireworks.length;
+      while (i--) {
+        fireworks[i].draw();
+        fireworks[i].update(i);
+      }
+      let j = particles.length;
+      while (j--) {
+        particles[j].draw();
+        particles[j].update(j);
+      }
+      if (Math.random() < 0.1) {
+        fireworks.push(new Firework(Math.random() * canvas.width, canvas.height, Math.random() * canvas.width, Math.random() * canvas.height / 2));
+      }
+    }
+
+    loop();
+  </script>
+</body>
+</html>
